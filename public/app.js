@@ -1,4 +1,3 @@
-
 let products = [];
 let cart = [];
 let selectedCategory = "All";
@@ -355,11 +354,12 @@ function decreaseQuantity(productId) {
 }
 
 // DISPLAY CART
+
 function displayCart() {
     saveCart();
 
-const cartContainer = document.getElementById("cart-items");
-const totalElement = document.getElementById("cart-total");
+    const cartContainer = document.getElementById("cart-items");
+    const totalElement = document.getElementById("cart-total");
 
     if (!cartContainer || !totalElement) return;
 
@@ -371,21 +371,26 @@ const totalElement = document.getElementById("cart-total");
 
     cartContainer.innerHTML = cart.map(item => `
         <div class="cart-item">
+
+            ${item.image ? `
+                <img
+                    src="${item.image}"
+                    alt="${item.name}"
+                    style="width:120px; height:120px; object-fit:contain; border-radius:8px;"
+                >
+            ` : ""}
+
             <div>
                 <strong>${item.name}</strong>
 
                 <p>Price: ₹${item.price.toLocaleString("en-IN")}</p>
 
                 <div class="quantity-controls">
-                    <button onclick="decreaseQuantity(${item.id})">
-                        −
-                    </button>
+                    <button onclick="decreaseQuantity(${item.id})">−</button>
 
                     <span>${item.quantity}</span>
 
-                    <button onclick="increaseQuantity(${item.id})">
-                        +
-                    </button>
+                    <button onclick="increaseQuantity(${item.id})">+</button>
                 </div>
 
                 <p>
@@ -396,6 +401,7 @@ const totalElement = document.getElementById("cart-total");
             <button onclick="removeFromCart(${item.id})">
                 Remove
             </button>
+
         </div>
     `).join("");
 
