@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistora | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <header>
+        <h2>Vistora Admin</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="admin.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <div id="access-denied" style="display: none; text-align: center; padding: 50px;">
+    <h1>Access Denied</h1>
+    <p>You are not authorized to access the Admin Dashboard.</p>
+    <a href="auth.html">Login as Admin</a>
+   </div>
+    
+    
+    <main class="admin-container">
+        <h1>Admin Dashboard</h1>
+        <p>Manage your Vistora store</p>
+
+        <section class="admin-stats">
+            <div class="admin-card">
+                <h3>Total Orders</h3>
+                <p id="total-orders">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Products</h3>
+                <p id="total-products">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Customers</h3>
+                <p id="total-customers">0</p>
+            </div>
+        </section>
+
+<section class="admin-orders">
+    <h2>Manage Orders</h2>
+
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Order Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody id="admin-order-list">
+                <tr>
+                    <td colspan="7">Loading orders...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+    </main>
+<script src="admin.js"></script>
+</body>
+</html>

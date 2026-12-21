@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistora - Login & Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="auth-container">
+        <h1>Vistora</h1>
+        <p>Welcome! Login or create your account.</p>
+
+        <div class="auth-buttons">
+            <button onclick="showLogin()">Login</button>
+            <button onclick="showRegister()">Register</button>
+        </div>
+
+        <form id="login-form">
+            <h2>Login</h2>
+
+            <input type="email" id="login-email"
+                   placeholder="Enter your email" required>
+
+            <input type="password" id="login-password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <form id="register-form" style="display: none;">
+            <h2>Create Account</h2>
+
+            <input type="text" id="register-name"
+                   placeholder="Enter your name" required>
+
+            <input type="email" id="register-email"
+                   placeholder="Enter your email" required>
+
+            <input type="password" id="register-password"
+                   placeholder="Create password (minimum 8 characters)"
+                   minlength="8" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="auth-message"></p>
+    </section>
+
+    <script src="auth.js"></script>
+</body>
+</html>
