@@ -76,3 +76,29 @@ https://github.com/Jeeva225/Vistora-Ecommerce
 ---
 
 **Developed as part of the CodeAlpha Full Stack Development Internship.**
+
+## Project Screenshots
+
+### 1. Homepage
+![Homepage](screenshots/01-homepage.png)
+
+### 2. Products
+![Products](screenshots/02-products.png)
+
+### 3. Product Details
+![Product Details](screenshots/03-product-details.png)
+
+### 4. Shopping Cart
+![Shopping Cart](screenshots/04-cart.png)
+
+### 5. Order Success
+![Order Success](screenshots/05-order-success.png)
+
+### 6. My Orders
+![My Orders](screenshots/06-my-orders.png)
+
+### 7. Admin Dashboard
+![Admin Dashboard](screenshots/07-admin-dashboard.png)
+
+### 8. Mobile Responsive View
+![Mobile View](screenshots/08-mobile-view.png)
