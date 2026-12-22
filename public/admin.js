@@ -1,3 +1,4 @@
+
 const allowedStatuses = [
     "Pending",
     "Processing",
@@ -54,7 +55,6 @@ async function updateOrderStatus(orderId, status, button) {
         }
 
         alert("Order status updated successfully!");
-
         await loadAdminOrders();
 
     } catch (error) {
@@ -87,7 +87,7 @@ async function loadAdminOrders() {
 
         if (orders.length === 0) {
             orderList.innerHTML =
-                '<tr><td colspan="7">No orders found.</td></tr>';
+                '<tr><td colspan="8">No orders found.</td></tr>';
             return;
         }
 
@@ -109,9 +109,23 @@ async function loadAdminOrders() {
                 row.appendChild(cell);
             });
 
-            // STATUS DROPDOWN
-            const updateCell = document.createElement("td");
+            // DELIVERY DETAILS
+            const deliveryCell = document.createElement("td");
 
+            deliveryCell.textContent = [
+                order.deliveryName,
+                order.deliveryPhone,
+                order.deliveryAddress,
+                order.deliveryCity,
+                order.deliveryState,
+                order.deliveryPincode
+            ].filter(Boolean).join(", ") || "Not available";
+
+            deliveryCell.style.minWidth = "220px";
+            row.appendChild(deliveryCell);
+
+            // STATUS UPDATE
+            const updateCell = document.createElement("td");
             const statusSelect = document.createElement("select");
 
             allowedStatuses.forEach(status => {
@@ -126,7 +140,6 @@ async function loadAdminOrders() {
                 statusSelect.appendChild(option);
             });
 
-            // UPDATE BUTTON
             const updateButton = document.createElement("button");
             updateButton.textContent = "Update";
 
@@ -149,12 +162,11 @@ async function loadAdminOrders() {
         console.error("Admin Orders Error:", error);
 
         orderList.innerHTML =
-            '<tr><td colspan="7">Unable to load orders.</td></tr>';
+            '<tr><td colspan="8">Unable to load orders.</td></tr>';
     }
 }
 
 // LOAD DASHBOARD
-
 document.addEventListener("DOMContentLoaded", () => {
 
     const token = localStorage.getItem("shopKartToken");
@@ -171,14 +183,12 @@ document.addEventListener("DOMContentLoaded", () => {
         user = null;
     }
 
-    // CHECK ADMIN ACCESS
     if (!token || !user || user.role !== "admin") {
         adminContainer.style.display = "none";
         accessDenied.style.display = "block";
         return;
     }
 
-    // LOAD ADMIN DASHBOARD
     loadAdminStats();
     loadAdminOrders();
 });

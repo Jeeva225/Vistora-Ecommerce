@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistora - Delivery Details</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .delivery-container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        .delivery-container input,
+        .delivery-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .delivery-container button {
+            width: 100%;
+            padding: 14px;
+            background: #172554;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="delivery-container">
+        <h2>Delivery Details</h2>
+        <p>Enter your delivery address to place your order.</p>
+
+        <form id="delivery-form">
+            <label>Full Name</label>
+            <input id="name" required>
+
+            <label>Mobile Number</label>
+            <input id="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>House No. / Street Address</label>
+            <textarea id="address" required></textarea>
+
+            <label>City</label>
+            <input id="city" required>
+
+            <label>State</label>
+            <input id="state" required>
+
+            <label>Pincode</label>
+            <input id="pincode" pattern="[0-9]{6}" maxlength="6" required>
+
+            <button type="submit">Place Order</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        document.getElementById("delivery-form")
+        .addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const user = JSON.parse(
+                localStorage.getItem("shopKartUser") || "null"
+            );
+
+            const cart = JSON.parse(
+                localStorage.getItem("shopKartCart") || "[]"
+            );
+
+            const message = document.getElementById("message");
+
+            if (!user || !user.id || cart.length === 0) {
+                message.textContent = "Please login and add products to cart.";
+                message.style.color = "red";
+                return;
+            }
+
+            const deliveryDetails = {
+                name: document.getElementById("name").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                address: document.getElementById("address").value.trim(),
+                city: document.getElementById("city").value.trim(),
+                state: document.getElementById("state").value.trim(),
+                pincode: document.getElementById("pincode").value.trim()
+            };
+
+            const items = cart.map(item => ({
+                productId: item.id,
+                quantity: item.quantity
+            }));
+
+            try {
+                message.textContent = "Placing your order...";
+                message.style.color = "blue";
+
+                const response = await fetch("/api/orders", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        userId: user.id,
+                        items,
+                        deliveryDetails
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Order failed");
+                }
+
+                localStorage.removeItem("shopKartCart");
+
+                message.textContent =
+                    "Order placed successfully! Order ID: #" + data.orderId;
+                message.style.color = "green";
+
+            } catch (error) {
+                message.textContent = error.message;
+                message.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>

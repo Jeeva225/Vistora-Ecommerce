@@ -90,7 +90,11 @@ loginForm.addEventListener("submit", async (e) => {
             JSON.stringify(data.user)
         );
 
-        window.location.href = "/";
+        if (data.user.role === "admin") {
+    window.location.href = "/admin.html";
+} else {
+    window.location.href = "/";
+}
 
     } catch (error) {
         authMessage.textContent = "Unable to connect to server.";

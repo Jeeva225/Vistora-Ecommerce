@@ -424,94 +424,22 @@ function removeFromCart(productId) {
 }
 
 // CHECKOUT
-async function checkout() {
-    const message = document.getElementById("checkout-message");
-
+// CHECKOUT
+function checkout() {
     if (cart.length === 0) {
-        message.textContent = "Your cart is empty!";
-        message.style.color = "red";
+        alert("Your cart is empty!");
         return;
     }
 
     const savedUser = localStorage.getItem("shopKartUser");
 
     if (!savedUser) {
-        alert("Please login before placing an order.");
+        alert("Please login before checkout.");
         window.location.href = "auth.html";
         return;
     }
 
-    let user;
-
-    try {
-        user = JSON.parse(savedUser);
-    } catch (error) {
-        localStorage.removeItem("shopKartUser");
-        alert("Please login again.");
-        window.location.href = "auth.html";
-        return;
-    }
-
-    if (!user || !user.id) {
-        localStorage.removeItem("shopKartUser");
-        alert("Please login again.");
-        window.location.href = "auth.html";
-        return;
-    }
-
-    const orderItems = cart.map(item => ({
-        productId: item.id,
-        quantity: item.quantity
-    }));
-
-    try {
-        message.textContent = "Placing your order...";
-        message.style.color = "blue";
-
-        const response = await fetch("/api/orders", {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                userId: user.id,
-                items: orderItems
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Order failed");
-        }
-
-        message.innerHTML = `
-            <div class="order-success">
-                <h2>✓ Order Placed Successfully!</h2>
-
-                <p>Thank you for shopping with Vistora!</p>
-
-                <p><strong>Order ID:</strong> #${data.orderId}</p>
-
-                <p><strong>Total Amount:</strong>
-                    ₹${Number(data.totalAmount).toLocaleString("en-IN")}
-                </p>
-
-                <p>Your order is now confirmed.</p>
-            </div>
-        `;
-
-        cart = [];
-        displayCart();
-
-        await loadProducts();
-
-    } catch (error) {
-        message.textContent = error.message;
-        message.style.color = "red";
-    }
+    window.location.href = "checkout.html";
 }
 
 // LOAD MY ORDERS

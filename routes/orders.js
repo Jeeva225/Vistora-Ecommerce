@@ -3,13 +3,40 @@ const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
 
-
+// PLACE ORDER
 router.post("/", async (req, res) => {
-    const { userId, items } = req.body;
+    const { userId, items, deliveryDetails } = req.body;
 
     if (!userId || !Array.isArray(items) || items.length === 0) {
         return res.status(400).json({
             message: "User and cart items are required"
+        });
+    }
+
+    const {
+        name,
+        phone,
+        address,
+        city,
+        state,
+        pincode
+    } = deliveryDetails || {};
+
+    if (!name || !phone || !address || !city || !state || !pincode) {
+        return res.status(400).json({
+            message: "All delivery details are required"
+        });
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        return res.status(400).json({
+            message: "Enter a valid 10-digit mobile number"
+        });
+    }
+
+    if (!/^[0-9]{6}$/.test(pincode)) {
+        return res.status(400).json({
+            message: "Enter a valid 6-digit pincode"
         });
     }
 
@@ -60,17 +87,38 @@ router.post("/", async (req, res) => {
                 );
             }
 
+            // SAVE ORDER WITH DELIVERY DETAILS
             const [orderResult] = await conn.query(
-                "INSERT INTO orders (user_id, total_amount) VALUES (?, ?)",
-                [userId, totalAmount]
+                `INSERT INTO orders
+                (user_id, total_amount, delivery_name,
+                delivery_phone, delivery_address,
+                delivery_city, delivery_state, delivery_pincode)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+                [
+                    userId,
+                    totalAmount,
+                    name,
+                    phone,
+                    address,
+                    city,
+                    state,
+                    pincode
+                ]
             );
 
             const orderId = orderResult.insertId;
 
             for (const item of orderItems) {
                 await conn.query(
-                    "INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)",
-                    [orderId, item.productId, item.quantity, item.price]
+                    `INSERT INTO order_items
+                    (order_id, product_id, quantity, price)
+                    VALUES (?, ?, ?, ?)`,
+                    [
+                        orderId,
+                        item.productId,
+                        item.quantity,
+                        item.price
+                    ]
                 );
             }
 
@@ -99,6 +147,7 @@ router.post("/", async (req, res) => {
 });
 
 
+// GET CUSTOMER ORDERS
 router.get("/:userId", (req, res) => {
     const userId = Number(req.params.userId);
 
@@ -114,6 +163,12 @@ router.get("/:userId", (req, res) => {
             o.total_amount AS totalAmount,
             o.order_status AS orderStatus,
             o.created_at AS createdAt,
+            o.delivery_name AS deliveryName,
+            o.delivery_phone AS deliveryPhone,
+            o.delivery_address AS deliveryAddress,
+            o.delivery_city AS deliveryCity,
+            o.delivery_state AS deliveryState,
+            o.delivery_pincode AS deliveryPincode,
             oi.product_id AS productId,
             p.name AS productName,
             p.image AS productImage,
